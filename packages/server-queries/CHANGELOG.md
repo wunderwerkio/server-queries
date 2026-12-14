@@ -1,5 +1,11 @@
 # server-queries
 
+## 0.6.0
+
+### Minor Changes
+
+- a4771a9: Install Zod ^4.6.7 and React Query ^5.64.2 as peers. Use `zod/v3` for legacy schemas.
+
 ## 0.5.4
 
 ### Patch Changes
