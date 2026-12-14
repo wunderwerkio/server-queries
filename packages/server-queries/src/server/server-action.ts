@@ -1,7 +1,6 @@
-import { z, ZodSchema } from "zod";
-
-import { ServerQueryErr, ServerQueryResult } from "../results";
-import { JsonValue, ValidationError } from "../types";
+import { ServerQueryResult } from "../results";
+import { ValidationError } from "../types";
+import { Output, Schema, validate } from "./validation";
 
 /**
  * Creates a server action with input validation.
@@ -18,12 +17,12 @@ import { JsonValue, ValidationError } from "../types";
  * @param callback - Function containing mutation logic.
  */
 export function serverAction<
-  TSchema extends ZodSchema<JsonValue>,
+  TSchema extends Schema,
   TReturn extends PromiseLike<ServerQueryResult>,
 >(
   schema: TSchema,
-  callback: (input: z.infer<TSchema>) => TReturn,
-): (input: z.infer<TSchema>) => Promise<Awaited<TReturn> | ValidationError>;
+  callback: (input: Output<TSchema>) => TReturn,
+): (input: Output<TSchema>) => Promise<Awaited<TReturn> | ValidationError>;
 
 /**
  * Creates a server action without input.
@@ -56,7 +55,7 @@ export function serverAction<TReturn extends PromiseLike<ServerQueryResult>>(
  * @param callback - Action function if schema is provided.
  */
 export function serverAction<TReturn extends PromiseLike<ServerQueryResult>>(
-  schemaOrCallback: ZodSchema | (() => PromiseLike<TReturn>),
+  schemaOrCallback: Schema | (() => PromiseLike<TReturn>),
   callback?: (data: unknown) => PromiseLike<TReturn>,
 ) {
   if (typeof schemaOrCallback === "function") {
@@ -64,30 +63,9 @@ export function serverAction<TReturn extends PromiseLike<ServerQueryResult>>(
   }
 
   return (input: unknown) => {
-    const validationResult = schemaOrCallback.safeParse(input);
+    const validationResult = validate(schemaOrCallback, input);
     if (!validationResult.success) {
-      // eslint-disable-next-line
-      console.error(
-        "[Server Query] Validation failed:",
-        validationResult.error.toString(),
-      );
-
-      // Properly map zod errors to the ServerQueryError format.
-      const errors = validationResult.error.errors.map((error) => ({
-        code: "validation_failed",
-        title: "Validation failed",
-        detail: error.message,
-        source: {
-          pointer: error.path.join("."),
-        },
-        meta: {
-          reason: error.code,
-          expected: "expected" in error ? error.expected : undefined,
-          received: "received" in error ? error.received : undefined,
-        },
-      }));
-
-      return ServerQueryErr(errors);
+      return validationResult.error;
     }
 
     return callback?.(validationResult.data);

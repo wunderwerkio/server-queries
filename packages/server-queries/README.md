@@ -19,12 +19,14 @@ server actions in Next.js.
 
 ## Installation
 
+Use React 19. Install React Query and Zod as peers. For legacy schemas, import `z` from `zod/v3` in Zod 4.
+
 ```bash
-npm install server-queries
+npm install server-queries @tanstack/react-query@5 zod@^4.6.7
 # or
-yarn add server-queries
+yarn add server-queries @tanstack/react-query@5 zod@^4.6.7
 # or
-pnpm add server-queries
+pnpm add server-queries @tanstack/react-query@5 zod@^4.6.7
 ```
 
 ## Configuration
