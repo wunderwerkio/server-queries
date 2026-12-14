@@ -2,25 +2,27 @@
   "$schema": "https://turborepo.org/schema.json",
   "tasks": {
     "build": {
-      "inputs": ["src/**/*.ts", "src/**/*.tsx"],
+      "inputs": ["$TURBO_DEFAULT$"],
       "outputs": [
         "dist/**"
       ]
     },
     "lint": {
-      "inputs": ["src/**/*.ts", "src/**/*.tsx"],
+      "inputs": ["$TURBO_DEFAULT$"],
       "outputs": []
     },
     "typecheck": {
-      "inputs": ["src/**/*.ts", "src/**/*.tsx"],
+      "dependsOn": ["build"],
+      "inputs": ["$TURBO_DEFAULT$"],
       "outputs": []
     },
     "test": {
-      "inputs": ["src/**/*.ts", "src/**/*.tsx"],
+      "dependsOn": ["build"],
+      "inputs": ["$TURBO_DEFAULT$"],
       "outputs": []
     },
     "format:check": {
-      "inputs": ["src/**/*.ts", "src/**/*.tsx"],
+      "inputs": ["$TURBO_DEFAULT$"],
       "outputs": []
     }
   },

@@ -1,14 +1,13 @@
-import { defineConfig } from "tsup";
+import { defineConfig } from "tsdown";
 
 export default defineConfig({
   entry: [
     "./src/entry/client.ts",
     "./src/entry/server.ts",
     "./src/entry/results.ts",
-    "./src/entry/webpack-loader.ts",
   ],
   outDir: "./dist",
-  splitting: false,
+  fixedExtension: false,
   sourcemap: true,
   clean: true,
   target: "es6",

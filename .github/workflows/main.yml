@@ -11,53 +11,21 @@ jobs:
   lint-and-test:
     name: Lint & Test
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        shell: nix develop --command bash {0}
+    timeout-minutes: 20
+    permissions:
+      contents: read
     steps:
-      - name: Checkout Repo
-        uses: actions/checkout@v4
-
-      - name: Install nix
-        uses: nixbuild/nix-quick-install-action@v26
-
-      - name: Get pnpm store directory
-        id: pnpm-cache
-        run: echo "STORE_PATH=$(pnpm store path)" >> $GITHUB_OUTPUT
-
-      - uses: actions/cache@v4
-        name: Setup pnpm cache
+      - uses: actions/checkout@v6
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
+      - uses: actions/setup-node@v6
         with:
-          path: ${{ steps.pnpm-cache.outputs.STORE_PATH }}
-          key: ${{ runner.os }}-pnpm-store-${{ hashFiles('**/pnpm-lock.yaml') }}
-          restore-keys: |
-            ${{ runner.os }}-pnpm-store-
+          node-version: 24
+          cache: pnpm
 
       - name: Install dependencies
-        run: pnpm install
+        run: pnpm install --frozen-lockfile
 
-      - name: Lint
-        run: pnpm lint
+      - name: Check packages
+        run: pnpm check-all
         env:
           TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
-
-      - name: Typecheck
-        run: pnpm typecheck
-        env:
-          TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
-
-      - name: Build
-        run: pnpm build
-        env:
-          TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
-
-      # - name: Test
-      #   run: pnpm test
-      #   env:
-      #     TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
-
-      - name: Check format
-        run: pnpm format:check
-        env:
-          TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
-

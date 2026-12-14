@@ -1,7 +1,7 @@
 "use client";
 
 import { useTransition } from "react";
-import { useMutation, UseMutationOptions } from "@tanstack/react-query";
+import { UseMutationOptions } from "@tanstack/react-query";
 
 import { useServerQueryConfig } from "../context/ServerQueryConfigProvider.hooks";
 import { createCaller } from "../lib/caller";
@@ -13,6 +13,7 @@ import {
   ValidationError,
 } from "../types";
 import { MutationError } from "../lib/MutationError";
+import { useCompatibleMutation } from "./mutation/use-compatible-mutation";
 import { RetryValue, useRetryFn } from "./mutation/use-retry-fn";
 import {
   RetryDelayValue,
@@ -82,8 +83,7 @@ export function useServerMutation<
     retry?: RetryValue<TExtractErr>;
     retryDelay?: RetryDelayValue<TExtractErr>;
     throwOnError?:
-      | boolean
-      | ((firstErr: TExtractErr, errors: TExtractErr[]) => boolean);
+      boolean | ((firstErr: TExtractErr, errors: TExtractErr[]) => boolean);
   } = {},
 ) {
   const config = useServerQueryConfig();
@@ -98,7 +98,7 @@ export function useServerMutation<
   // Custom throwOnError function to support firstError and error array.
   const throwOnErrorFn = useThrowOnErrorFn(throwOnError);
 
-  const result = useMutation<
+  const result = useCompatibleMutation<
     ExtractOk<TResult>,
     MutationError<TExtractErr[]>,
     TInput extends object ? TInput : void,

@@ -1,6 +1,5 @@
 import generate from "@babel/generator";
 import * as parser from "@babel/parser";
-import { type Node } from "@babel/types";
 import type webpack from "webpack";
 
 type LoaderOptions = {
@@ -155,7 +154,7 @@ export default function loader(
 
   // Generate code without transforming the syntax
   const output = generate(
-    ast as Node,
+    ast,
     {
       retainLines: true,
     },

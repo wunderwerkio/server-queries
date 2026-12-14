@@ -16,8 +16,7 @@ import { MutationError } from "../../lib/MutationError";
  */
 export function useThrowOnErrorFn<TExtractErr>(
   throwOnError?:
-    | boolean
-    | ((firstErr: TExtractErr, errors: TExtractErr[]) => boolean),
+    boolean | ((firstErr: TExtractErr, errors: TExtractErr[]) => boolean),
 ) {
   return useMemo(() => {
     if (typeof throwOnError === "function") {

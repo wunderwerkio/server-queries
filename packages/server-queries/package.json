@@ -3,11 +3,12 @@
   "version": "0.5.4",
   "type": "module",
   "scripts": {
-    "build": "tsup",
+    "build": "tsdown",
     "lint": "eslint src",
     "typecheck": "pnpm run '/(typecheck:.*)/'",
     "typecheck:src": "tsc --project ./tsconfig.json",
-    "typecheck:tests": "tsc --project ./tsconfig.tests.json"
+    "typecheck:tests": "tsc --project ./tsconfig.tests.json",
+    "test": "node --test tests/*.test.mjs"
   },
   "exports": {
     "./client": {
@@ -23,21 +24,22 @@
       "import": "./dist/results.js"
     }
   },
-  "dependencies": {
-    "@tanstack/react-query": "^5.64.2",
-    "zod": "^3.24.2"
-  },
   "devDependencies": {
-    "@types/react": "^19.0.10",
-    "eslint": "^9.21.0",
+    "@tanstack/react-query": "^5.108.7",
+    "@types/react": "^19.3.3",
+    "eslint": "^10.17.0",
     "eslint-config": "workspace:*",
-    "tsup": "^8.4.0",
-    "typescript": "^5.8.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tsdown": "^0.23.10",
+    "typescript": "^5.9.3",
     "typescript-config": "workspace:*",
-    "webpack": "^5.99.6"
+    "zod": "^4.6.7"
   },
   "peerDependencies": {
-    "react": "^19.0.0"
+    "@tanstack/react-query": "^5.64.2",
+    "react": "^19.0.0",
+    "zod": "^4.6.7"
   },
   "files": [
     "README.md",
